@@ -1,57 +1,57 @@
-# ⚽ Sistema de Control de Canchas Sintéticas
+#Sistema de Control de Canchas Sintéticas
 **Curso de Desarrollo de Software**
 
 ---
 
-## 🏗️ Estructura del proyecto
+Estructura del proyecto
 
 ```
 src/main/java/com/curso/canchas/
-├── CanchasApplication.java         ✅ Clase principal
-├── DataLoader.java                 ✅ Datos de prueba (3 canchas, 3 reservas, 2 pagos)
+├── CanchasApplication.java         
+├── DataLoader.java                 
 │
 ├── model/
-│   ├── Cancha.java                 ⚠️ Completar @PrePersist (no tiene, agregar)
-│   ├── Reserva.java                ⚠️ Completar @PrePersist y @PreUpdate
-│   ├── Pago.java                   ⚠️ Agregar @PrePersist
-│   ├── EstadoCancha.java           ✅ Enum
-│   ├── EstadoReserva.java          ✅ Enum
-│   └── EstadoPago.java             ✅ Enum
+│   ├── Cancha.java                 
+│   ├── Reserva.java                
+│   ├── Pago.java                  
+│   ├── EstadoCancha.java           
+│   ├── EstadoReserva.java          
+│   └── EstadoPago.java             
 │
 ├── repository/
-│   ├── CanchaRepository.java       ⚠️ Declarado — Spring lo implementa automáticamente
-│   ├── ReservaRepository.java      ⚠️ Declarado — Spring lo implementa automáticamente
-│   └── PagoRepository.java         ⚠️ Declarado — Spring lo implementa automáticamente
+│   ├── CanchaRepository.java       
+│   ├── ReservaRepository.java      
+│   └── PagoRepository.java         
 │
 ├── service/
-│   ├── CanchaService.java          ✅ Interfaz
-│   ├── CanchaServiceImpl.java      ❌ IMPLEMENTAR
-│   ├── ReservaService.java         ✅ Interfaz
-│   ├── ReservaServiceImpl.java     ❌ IMPLEMENTAR (crearReserva es el más importante)
-│   ├── PagoService.java            ✅ Interfaz
-│   └── PagoServiceImpl.java        ❌ IMPLEMENTAR (registrarPago confirma la reserva)
+│   ├── CanchaService.java          
+│   ├── CanchaServiceImpl.java      
+│   ├── ReservaService.java         
+│   ├── ReservaServiceImpl.java     
+│   ├── PagoService.java            
+│   └── PagoServiceImpl.java        
 │
 └── controller/
-    ├── HomeController.java         ❌ Completar (dashboard con estadísticas)
-    ├── CanchaController.java       ❌ Completar
-    ├── ReservaController.java      ❌ Completar
-    └── PagoController.java         ❌ Completar
+    ├── HomeController.java         
+    ├── CanchaController.java       
+    ├── ReservaController.java      
+    └── PagoController.java        
 
 templates/
-├── dashboard.html                  ⚠️ Vista 1-2: stats + reservas del día
+├── dashboard.html                  
 ├── canchas/
-│   ├── lista.html                  ⚠️ Vista 3: th:each canchas
-│   └── formulario.html             ⚠️ Vista 4-6: th:action condicional + errores
+│   ├── lista.html                  
+│   └── formulario.html             
 ├── reservas/
-│   ├── lista.html                  ⚠️ Vista 7: th:each reservas
-│   └── formulario.html             ⚠️ Vista 8-9: select de canchas dinámico
+│   ├── lista.html                  
+│   └── formulario.html             
 └── pagos/
-    └── lista.html                  ⚠️ Vista 10-11: stats + th:each pagos
+    └── lista.html                  
 ```
 
 ---
 
-## 🚀 Cómo ejecutar
+## Cómo ejecutar
 
 **Requisitos:** Java 17+, Maven 3.8+
 
@@ -66,10 +66,10 @@ mvn spring-boot:run
 
 ---
 
-## ✅ Lista de TODOs por implementar
+##  Lista de TODOs por implementar
 
 > **Avance actual:** módulo completo de **Canchas** (modelo, servicio, controlador y
-> vistas de listado/formulario) ✅. Reservas y Pagos siguen pendientes.
+> vistas de listado/formulario) . Reservas y Pagos siguen pendientes.
 
 ### Entidades (modelo)
 - [ ] `Reserva.java` → `@PrePersist`: asignar `createdAt` y `updatedAt`
@@ -77,7 +77,7 @@ mvn spring-boot:run
 - [ ] `Pago.java` → Agregar `@PrePersist` para `createdAt`
 
 ### Servicios (la lógica del negocio)
-**CanchaServiceImpl:** ✅ Completo
+**CanchaServiceImpl:** Completo
 - [x] `findById`, `findByEstado`, `findDisponibles`, `buscarPorNombre`
 - [x] `save`, `update`, `cambiarEstado`, `deleteById`, `contarDisponibles`
 
