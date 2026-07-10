@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="nav">
+    <div class="nav-brand">
+        <a th:href="@{/dashboard}">⚽ Canchas Sintéticas</a>
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/canchas}">Canchas</a>
+        <a th:href="@{/reservas}">Reservas</a>
+        <a th:href="@{/pagos}">Pagos</a>
+        <a th:href="@{/reservas/nueva}" class="btn-primary">+ Nueva Reserva</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn-secondary btn-sm">Cerrar sesión</button>
+        </form>
+    </div>
+</nav>
+
+<div th:fragment="messages">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+</div>
+
+<footer th:fragment="footer">
+    <p>Sistema de Canchas Sintéticas &mdash; Curso Desarrollo de Software</p>
+</footer>
+
+</body>
+</html>

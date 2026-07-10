@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Cancha</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<main class="container">
+    <div class="page-header">
+        <!-- Vista 4: título dinámico según cancha.id -->
+        <h1 th:text="${cancha.id} != null ? '🏟️ Editar Cancha' : '🏟️ Registro de Cancha'">🏟️ Registro de Cancha</h1>
+    </div>
+
+    <!-- Vista 5: th:action condicional según si la cancha ya tiene id -->
+    <form th:object="${cancha}" method="post" class="task-form"
+          th:action="${cancha.id} != null ? @{/canchas/{id}(id=${cancha.id})} : @{/canchas}">
+
+        <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" th:field="*{nombre}" class="form-control"
+                   placeholder="Ej: Cancha Norte">
+            <!-- Vista 6: errores de validación -->
+            <span class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</span>
+        </div>
+
+        <div class="form-group">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" th:field="*{descripcion}" rows="2"
+                      class="form-control" placeholder="Descripción opcional..."></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="tamanio">Tamaño *</label>
+                <select id="tamanio" th:field="*{tamanio}" class="form-control">
+                    <option value="">-- Selecciona --</option>
+                    <option value="5v5">5 vs 5</option>
+                    <option value="7v7">7 vs 7</option>
+                    <option value="11v11">11 vs 11</option>
+                </select>
+                <span class="field-error" th:if="${#fields.hasErrors('tamanio')}" th:errors="*{tamanio}">Error</span>
+            </div>
+
+            <div class="form-group">
+                <label for="precioHora">Precio por hora (S/) *</label>
+                <input type="number" id="precioHora" th:field="*{precioHora}"
+                       class="form-control" step="0.50" min="0" placeholder="50.00">
+                <span class="field-error" th:if="${#fields.hasErrors('precioHora')}" th:errors="*{precioHora}">Error</span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Guardar cancha</button>
+            <a th:href="@{/canchas}" class="btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

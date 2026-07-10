@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "Control de Reservas de Canchas Sintéticas",
+    "description": "API REST del Sistema de Control de Canchas Sintéticas (Spring Boot). Usa la variable {{baseUrl}} (por defecto http://localhost:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "canchaId", "value": "1" },
+    { "key": "reservaId", "value": "1" },
+    { "key": "pagoId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (obtener token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) {",
+                  "    pm.collectionVariables.set('token', data.token);",
+                  "    console.log('Token guardado en la variable {{token}}');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Canchas",
+      "item": [
+        {
+          "name": "Listar canchas",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/canchas", "host": ["{{baseUrl}}"], "path": ["api", "canchas"] }
+          }
+        },
+        {
+          "name": "Listar canchas por estado",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/canchas?estado=DISPONIBLE",
+              "host": ["{{baseUrl}}"], "path": ["api", "canchas"],
+              "query": [{ "key": "estado", "value": "DISPONIBLE" }]
+            }
+          }
+        },
+        {
+          "name": "Obtener cancha por id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/canchas/{{canchaId}}", "host": ["{{baseUrl}}"], "path": ["api", "canchas", "{{canchaId}}"] }
+          }
+        },
+        {
+          "name": "Crear cancha",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/canchas", "host": ["{{baseUrl}}"], "path": ["api", "canchas"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cancha Principal\",\n  \"descripcion\": \"Grass sintético techado\",\n  \"tamanio\": \"7v7\",\n  \"precioHora\": 80.00\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar cancha",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/canchas/{{canchaId}}", "host": ["{{baseUrl}}"], "path": ["api", "canchas", "{{canchaId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cancha Principal Remodelada\",\n  \"descripcion\": \"Grass sintético techado, iluminación nueva\",\n  \"tamanio\": \"7v7\",\n  \"precioHora\": 90.00\n}"
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado de cancha",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/canchas/{{canchaId}}/estado", "host": ["{{baseUrl}}"], "path": ["api", "canchas", "{{canchaId}}", "estado"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"EN_MANTENIMIENTO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar cancha",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/canchas/{{canchaId}}", "host": ["{{baseUrl}}"], "path": ["api", "canchas", "{{canchaId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Listar reservas",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/reservas", "host": ["{{baseUrl}}"], "path": ["api", "reservas"] }
+          }
+        },
+        {
+          "name": "Listar reservas por fecha",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?fecha=2026-07-10",
+              "host": ["{{baseUrl}}"], "path": ["api", "reservas"],
+              "query": [{ "key": "fecha", "value": "2026-07-10" }]
+            }
+          }
+        },
+        {
+          "name": "Listar reservas de hoy",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/reservas/hoy", "host": ["{{baseUrl}}"], "path": ["api", "reservas", "hoy"] }
+          }
+        },
+        {
+          "name": "Obtener reserva por id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/reservas/{{reservaId}}", "host": ["{{baseUrl}}"], "path": ["api", "reservas", "{{reservaId}}"] }
+          }
+        },
+        {
+          "name": "Crear reserva",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/reservas", "host": ["{{baseUrl}}"], "path": ["api", "reservas"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"canchaId\": {{canchaId}},\n  \"nombreCliente\": \"Juan Pérez\",\n  \"telefonoCliente\": \"987654321\",\n  \"fecha\": \"2026-07-10\",\n  \"horaInicio\": \"18:00:00\",\n  \"horaFin\": \"19:00:00\",\n  \"notas\": \"Trae balón propio\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Confirmar reserva",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/reservas/{{reservaId}}/confirmar", "host": ["{{baseUrl}}"], "path": ["api", "reservas", "{{reservaId}}", "confirmar"] }
+          }
+        },
+        {
+          "name": "Cancelar reserva",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/reservas/{{reservaId}}/cancelar", "host": ["{{baseUrl}}"], "path": ["api", "reservas", "{{reservaId}}", "cancelar"] }
+          }
+        },
+        {
+          "name": "Completar reserva",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/reservas/{{reservaId}}/completar", "host": ["{{baseUrl}}"], "path": ["api", "reservas", "{{reservaId}}", "completar"] }
+          }
+        },
+        {
+          "name": "Eliminar reserva",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/reservas/{{reservaId}}", "host": ["{{baseUrl}}"], "path": ["api", "reservas", "{{reservaId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagos",
+      "item": [
+        {
+          "name": "Listar pagos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/pagos", "host": ["{{baseUrl}}"], "path": ["api", "pagos"] }
+          }
+        },
+        {
+          "name": "Resumen de pagos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/pagos/resumen", "host": ["{{baseUrl}}"], "path": ["api", "pagos", "resumen"] }
+          }
+        },
+        {
+          "name": "Obtener pago por id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/pagos/{{pagoId}}", "host": ["{{baseUrl}}"], "path": ["api", "pagos", "{{pagoId}}"] }
+          }
+        },
+        {
+          "name": "Registrar pago de una reserva",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/pagos/registrar/{{reservaId}}", "host": ["{{baseUrl}}"], "path": ["api", "pagos", "registrar", "{{reservaId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metodoPago\": \"YAPE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reembolsar pago",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/api/pagos/{{pagoId}}/reembolsar", "host": ["{{baseUrl}}"], "path": ["api", "pagos", "{{pagoId}}", "reembolsar"] }
+          }
+        }
+      ]
+    }
+  ]
+}

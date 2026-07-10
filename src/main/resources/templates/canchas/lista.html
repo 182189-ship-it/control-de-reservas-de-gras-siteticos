@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Canchas — Sistema</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="page-header">
+        <h1>🏟️ Canchas registradas</h1>
+        <span class="badge" th:text="${disponibles} + ' disponibles'">? disponibles</span>
+        <a th:href="@{/canchas/nueva}" class="btn-primary">+ Nueva cancha</a>
+    </div>
+
+    <!-- Vista 3: listado dinámico de canchas -->
+    <div class="card-grid">
+        <div class="cancha-card" th:each="cancha : ${canchas}">
+            <h3 th:text="${cancha.nombre}">Nombre</h3>
+            <p th:text="${cancha.descripcion}">Descripción</p>
+            <div class="cancha-meta">
+                <span th:class="'badge-estado ' + ${#strings.toLowerCase(cancha.estado)}"
+                      th:text="${cancha.estado}">DISPONIBLE</span>
+                <span th:text="${cancha.tamanio}">5v5</span>
+                <span th:text="'S/ ' + ${cancha.precioHora} + ' / hora'">S/ 50.00 / hora</span>
+            </div>
+            <div class="form-actions">
+                <a th:href="@{/canchas/{id}/editar(id=${cancha.id})}" class="btn-secondary btn-sm">Editar</a>
+
+                <form th:action="@{/canchas/{id}/estado(id=${cancha.id})}" method="post" style="display:inline">
+                    <input type="hidden" name="estado" value="DISPONIBLE"/>
+                    <button type="submit" class="btn-primary btn-sm">Marcar disponible</button>
+                </form>
+
+                <form th:action="@{/canchas/{id}/eliminar(id=${cancha.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('¿Eliminar esta cancha?');">
+                    <button type="submit" class="btn-danger btn-sm">Eliminar</button>
+                </form>
+            </div>
+        </div>
+
+        <p th:if="${#lists.isEmpty(canchas)}">No hay canchas registradas todavía.</p>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

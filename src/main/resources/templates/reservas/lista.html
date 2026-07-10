@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservas — Sistema</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="page-header">
+        <h1>📅 Reservas del día</h1>
+        <!-- Selector de fecha -->
+        <form method="get" th:action="@{/reservas}" style="display:flex;gap:.5rem;align-items:center">
+            <input type="date" name="fecha" class="form-control"
+                   th:value="${#temporals.format(fechaConsulta,'yyyy-MM-dd')}">
+            <button type="submit" class="btn-secondary">Filtrar</button>
+        </form>
+        <a th:href="@{/reservas/nueva}" class="btn-primary">+ Nueva reserva</a>
+    </div>
+
+    <div class="task-list">
+        <div class="task-card" th:each="reserva : ${reservas}">
+            <div class="task-info">
+                <h3 class="task-title" th:text="${reserva.nombreCliente} + ' — ' + ${reserva.telefonoCliente}">Cliente</h3>
+                <p class="task-desc" th:text="${reserva.cancha.nombre}">Cancha</p>
+                <div class="task-meta">
+                    <span th:text="'📍 ' + ${reserva.cancha.nombre}">📍 Cancha Norte</span>
+                    <span th:text="'📅 ' + ${#temporals.format(reserva.fecha,'dd/MM/yyyy')}">📅 fecha</span>
+                    <span th:text="'🕐 ' + ${#temporals.format(reserva.horaInicio,'HH:mm')} + ' – ' + ${#temporals.format(reserva.horaFin,'HH:mm')}">🕐 08:00 – 09:00</span>
+                    <span th:class="'badge-estado ' + ${#strings.toLowerCase(reserva.estado)}"
+                          th:text="${reserva.estado}">PENDIENTE</span>
+                    <span th:text="'S/ ' + ${reserva.totalPrecio}">S/ 50.00</span>
+                </div>
+            </div>
+            <div class="task-actions">
+                <form th:if="${reserva.estado.name() == 'PENDIENTE'}"
+                      th:action="@{/reservas/{id}/confirmar(id=${reserva.id})}" method="post" style="display:inline">
+                    <button type="submit" class="btn-primary btn-sm">Confirmar</button>
+                </form>
+
+                <form th:if="${reserva.estado.name() == 'CONFIRMADA'}"
+                      th:action="@{/pagos/registrar/{reservaId}(reservaId=${reserva.id})}" method="post" style="display:inline">
+                    <input type="hidden" name="metodoPago" value="EFECTIVO"/>
+                    <button type="submit" class="btn-primary btn-sm">Pagar</button>
+                </form>
+
+                <form th:if="${reserva.estado.name() == 'CONFIRMADA'}"
+                      th:action="@{/reservas/{id}/completar(id=${reserva.id})}" method="post" style="display:inline">
+                    <button type="submit" class="btn-secondary btn-sm">Completar</button>
+                </form>
+
+                <form th:if="${reserva.estado.name() == 'PENDIENTE' or reserva.estado.name() == 'CONFIRMADA'}"
+                      th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post" style="display:inline">
+                    <button type="submit" class="btn-danger btn-sm">Cancelar</button>
+                </form>
+
+                <form th:action="@{/reservas/{id}/eliminar(id=${reserva.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('¿Eliminar esta reserva?');">
+                    <button type="submit" class="btn-danger btn-sm">Eliminar</button>
+                </form>
+            </div>
+        </div>
+
+        <p th:if="${#lists.isEmpty(reservas)}">No hay reservas para esta fecha.</p>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

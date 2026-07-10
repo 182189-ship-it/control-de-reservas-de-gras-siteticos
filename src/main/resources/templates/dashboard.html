@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard — Canchas Sintéticas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="page-header">
+        <h1>⚽ Panel de Control</h1>
+    </div>
+
+    <!-- Tarjetas de resumen -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🏟️</div>
+            <div class="stat-info">
+                <span class="stat-number" th:text="${totalCanchas}">?</span>
+                <span class="stat-label">Total Canchas</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <span class="stat-number" th:text="${canchasDisponibles}">?</span>
+                <span class="stat-label">Disponibles hoy</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-blue">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+                <span class="stat-number" th:text="${reservasHoy}">?</span>
+                <span class="stat-label">Reservas hoy</span>
+            </div>
+        </div>
+
+        <div class="stat-card stat-gold">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <span class="stat-number" th:text="'S/ ' + ${ingresosTotales}">S/ ?</span>
+                <span class="stat-label">Ingresos totales</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Reservas del día -->
+    <section class="section">
+        <h2>📋 Reservas de hoy</h2>
+
+        <div class="task-list">
+            <div class="task-card" th:each="reserva : ${reservasRecientes}">
+                <div class="task-info">
+                    <h3 class="task-title" th:text="${reserva.nombreCliente}">Cliente</h3>
+                    <p class="task-desc" th:text="${reserva.cancha.nombre}">Cancha</p>
+                    <div class="task-meta">
+                        <span th:text="${#temporals.format(reserva.horaInicio,'HH:mm')} + ' – ' + ${#temporals.format(reserva.horaFin,'HH:mm')}">08:00 – 09:00</span>
+                        <span th:class="'badge-estado ' + ${#strings.toLowerCase(reserva.estado)}"
+                              th:text="${reserva.estado}">PENDIENTE</span>
+                        <span th:text="'S/ ' + ${reserva.totalPrecio}">S/ 50.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <p th:if="${#lists.isEmpty(reservasRecientes)}">No hay reservas registradas para hoy.</p>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

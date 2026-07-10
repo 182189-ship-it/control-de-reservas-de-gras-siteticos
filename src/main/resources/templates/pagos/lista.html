@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagos — Sistema</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="page-header">
+        <h1>💰 Control de Pagos</h1>
+    </div>
+
+    <!-- Resumen financiero -->
+    <div class="stats-grid">
+        <div class="stat-card stat-gold">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <span class="stat-number" th:text="'S/ ' + ${ingresosTotales}">S/ ?</span>
+                <span class="stat-label">Ingresos totales</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-info">
+                <span class="stat-number" th:text="${pagosPendientes}">?</span>
+                <span class="stat-label">Pagos pendientes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de pagos -->
+    <div class="task-list" style="margin-top:1.5rem">
+        <div class="task-card" th:each="pago : ${pagos}">
+            <div class="task-info">
+                <h3 class="task-title" th:text="${pago.reserva.nombreCliente}">Cliente</h3>
+                <p class="task-desc" th:text="${pago.reserva.cancha.nombre}">Cancha</p>
+                <div class="task-meta">
+                    <span th:text="'S/ ' + ${pago.monto}">S/ 50.00</span>
+                    <span th:text="${pago.metodoPago}">YAPE</span>
+                    <span th:class="'badge-estado ' + ${#strings.toLowerCase(pago.estado)}"
+                          th:text="${pago.estado}">PAGADO</span>
+                    <span th:if="${pago.fechaPago != null}"
+                          th:text="${#temporals.format(pago.fechaPago,'dd/MM/yyyy HH:mm')}">fecha</span>
+                </div>
+            </div>
+            <div class="task-actions">
+                <form th:if="${pago.estado.name() == 'PAGADO'}"
+                      th:action="@{/pagos/{id}/reembolsar(id=${pago.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('¿Reembolsar este pago?');">
+                    <button type="submit" class="btn-danger btn-sm">Reembolsar</button>
+                </form>
+            </div>
+        </div>
+
+        <p th:if="${#lists.isEmpty(pagos)}">No hay pagos registrados todavía.</p>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
